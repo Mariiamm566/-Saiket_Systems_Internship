@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔥 Epic Store | Mariam Hassan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #111827);
+      color: #f9fafb;
+      overflow-x: hidden;
+    }
+    h1 {
+      text-align: center;
+      margin: 40px 0 10px;
+      font-size: 2.5rem;
+      color: #38bdf8;
+      text-shadow: 0 0 8px #0ea5e9;
+    }
+    .store {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1300px;
+      margin: auto;
+    }
+    .product {
+      background: #1e293b;
+      border: 2px solid #0ea5e9;
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(14,165,233,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px rgba(14,165,233,0.6);
+    }
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      border-radius: 14px;
+      margin-bottom: 15px;
+      background-color: transparent;
+    }
+    .product h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: #e0f2fe;
+    }
+    .price {
+      color: #22c55e;
+      margin: 10px 0;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    .product button {
+      background: linear-gradient(to right, #0ea5e9, #3b82f6);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 30px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .product button:hover {
+      background: linear-gradient(to right, #0284c7, #2563eb);
+      transform: scale(1.08);
+    }
+    .cart-section {
+      background: #0f172a;
+      padding: 40px 30px;
+      margin: 60px auto;
+      max-width: 800px;
+      border-radius: 18px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+    .cart-section h2 {
+      text-align: center;
+      font-size: 2rem;
+      color: #38bdf8;
+    }
+    .cart-items {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+    .cart-items li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #334155;
+      padding: 10px 0;
+      font-size: 1rem;
+    }
+    .checkout-total {
+      text-align: right;
+      font-size: 1.4rem;
+      color: #facc15;
+      margin-top: 10px;
+    }
+    .checkout-form {
+      margin-top: 30px;
+      display: none;
+    }
+    .checkout-form input {
+      padding: 12px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 10px;
+      width: 100%;
+      background: #1e293b;
+      color: #fff;
+      font-size: 1rem;
+    }
+    .checkout-form button {
+      width: 100%;
+      background: linear-gradient(to right, #10b981, #059669);
+      font-size: 1.1rem;
+      font-weight: bold;
+      padding: 12px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .checkout-form button:hover {
+      background: linear-gradient(to right, #059669, #10b981);
+      transform: scale(1.03);
+    }
+    .show-form {
+      display: block !important;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <h1>🔥 Epic Tech Store</h1>
+  <div class="store" id="product-list"></div>
+
+  <div class="cart-section">
+    <h2>Your Cart</h2>
+    <ul class="cart-items" id="cart"></ul>
+    <div class="checkout-total" id="total">Total: $0.00</div>
+    <button onclick="showCheckout()" style="margin-top: 15px; background: linear-gradient(to right, #6366f1, #2563eb); color:white; padding: 12px 25px; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; font-size: 1rem;">🧾 Checkout</button>
+
+    <div class="checkout-form" id="checkout-form">
+      <h3>Enter Your Info</h3>
+      <input type="text" placeholder="Full Name" id="name" required>
+      <input type="email" placeholder="Email Address" id="email" required>
+      <input type="text" placeholder="Shipping Address" id="address" required>
+      <input type="text" placeholder="Card Number" id="card" required>
+      <input type="text" placeholder="MM/YY" id="expiry" required>
+      <input type="text" placeholder="CVC" id="cvc" required>
+      <button onclick="checkout()">💳 Pay Now</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "HUAWEI WATCH FIT 4 Smart ", img: "https://m.media-amazon.com/images/I/61AzW1KJl+L._AC_SY450_.jpg", price: 119 },
+      { id: 2, name: "soundcore Life Q30", img: "https://m.media-amazon.com/images/I/61K3Y0MZMpL._AC_SY450_.jpg", price: 89 },
+      { id: 3, name: "ASUS Vivobook 14 Laptop", img: "https://m.media-amazon.com/images/I/71-JgzCykcL._AC_SY355_.jpg", price: 799 },
+      { id: 4, name: "Rebel T7 DSLR Camera", img: "https://m.media-amazon.com/images/I/714hINuPoBL._AC_SY355_.jpg", price: 299 },
+      { id: 5, name: "Wireless Gaming Controller", img: "https://m.media-amazon.com/images/I/616g9KXaCJL._SX425_.jpg", price: 59 },
+      { id: 6, name: "Phone 16 Pro Max (256 GB)", img: "https://m.media-amazon.com/images/I/61bMJdgeryL._AC_UL320_.jpg", price: 599 },
+      { id: 7, name: "Mechanical Gaming Keyboard", img: "https://m.media-amazon.com/images/I/716l7xk8utL._AC_SX425_.jpg", price: 49 },
+      { id: 8, name: "Bookshelf Speakers 36W RMS", img: "https://m.media-amazon.com/images/I/71mudJpItuL._AC_SX425_.jpg", price: 99 }
+    ];
+
+    const cart = [];
+    const productList = document.getElementById("product-list");
+    const cartList = document.getElementById("cart");
+    const totalDisplay = document.getElementById("total");
+
+    products.forEach(product => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `
+        <img src="${product.img}?auto=compress&cs=tinysrgb&w=400" alt="${product.name}" />
+        <h2>${product.name}</h2>
+        <div class="price">$${product.price.toFixed(2)}</div>
+        <button onclick="addToCart(${product.id}, this)">Add to Cart</button>
+      `;
+      productList.appendChild(div);
+    });
+
+    function addToCart(id, btn) {
+      const product = products.find(p => p.id === id);
+      cart.push(product);
+      updateCart();
+      btn.innerText = "✔️ Added";
+      btn.disabled = true;
+      btn.style.background = "#059669";
+    }
+
+    function updateCart() {
+      cartList.innerHTML = "";
+      let total = 0;
+      cart.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - $${item.price.toFixed(2)}`;
+        cartList.appendChild(li);
+        total += item.price;
+      });
+      totalDisplay.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    function showCheckout() {
+      if (cart.length === 0) {
+        alert("Your cart is empty. Add some items first!");
+        return;
+      }
+      document.getElementById("checkout-form").classList.add("show-form");
+    }
+
+    function checkout() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const card = document.getElementById("card").value.trim();
+      const expiry = document.getElementById("expiry").value.trim();
+      const cvc = document.getElementById("cvc").value.trim();
+
+      if (!name || !email || !address || !card || !expiry || !cvc) {
+        alert("Please fill out all checkout fields.");
+        return;
+      }
+
+      alert("✅ Payment Successful!\n\n💡 Payment Protection Coming Soon!");
+      cart.length = 0;
+      updateCart();
+      document.getElementById("checkout-form").classList.remove("show-form");
+      const buttons = document.querySelectorAll('.product button');
+      buttons.forEach(btn => {
+        btn.innerText = "Add to Cart";
+        btn.disabled = false;
+        btn.style.background = "linear-gradient(to right, #0ea5e9, #3b82f6)";
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SmartGadget X1 Landing Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mariam Hassan">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #6366f1;
+      --brand-dark: #4338ca;
+      --text: #f8fafc;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --muted: #94a3b8;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      scroll-behavior: smooth;
+    }
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+    }
+    [data-animate].active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 40px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: var(--brand);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+      margin: 0;
+      padding: 0;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--brand); }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 40px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 40px;
+    }
+    .hero-left h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .hero-left p {
+      font-size: 1.2rem;
+      color: var(--muted);
+      margin-bottom: 30px;
+    }
+    .hero-left button {
+      background: var(--brand);
+      color: #fff;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .hero-left button:hover { background: var(--brand-dark); }
+    .hero-right img {
+      width: 400px;
+      max-width: 100%;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .packages {
+      max-width: 1200px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 0 40px;
+    }
+    .package {
+      background: var(--card);
+      padding: 28px;
+      border-radius: var(--radius);
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .package:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 32px rgba(99, 102, 241, 0.3);
+    }
+    .package i {
+      font-size: 2.5rem;
+      color: var(--brand);
+      margin-bottom: 12px;
+    }
+    .package h3 {
+      font-size: 1.4rem;
+      color: var(--brand);
+      margin-bottom: 10px;
+    }
+    .package p {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .package button {
+      background: var(--brand);
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      color: #fff;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .package button:hover { background: var(--brand-dark); }
+    .order-section {
+      background: var(--card);
+      max-width: 420px;
+      margin: 60px auto;
+      padding: 32px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .order-section h2 {
+      text-align: center;
+      color: var(--brand);
+      margin-bottom: 20px;
+    }
+    .input-row { margin-bottom: 16px; }
+    .order-section input, .order-section select {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      border: 1px solid #334155;
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .order-btn {
+      background: var(--brand);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 1.1rem;
+      border-radius: var(--radius);
+      width: 100%;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .order-btn:hover { background: var(--brand-dark); }
+    .form-message {
+      text-align: center;
+      margin-top: 16px;
+      font-weight: 500;
+      color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+  <header data-animate>
+    <div class="logo">SmartGadget</div>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#order">Order</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="hero" data-animate>
+    <div class="hero-left">
+      <h1>Meet SmartGadget X1</h1>
+      <p>The ultimate device for productivity, speed, and design. Now available in 4 powerful packages.</p>
+      <button onclick="document.getElementById('packages').scrollIntoView({behavior: 'smooth'})">View Packages</button>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=400&q=80" alt="SmartGadget X1">
+    </div>
+  </section>
+  <section class="packages" id="packages" data-animate>
+    <div class="package">
+      <i class="fas fa-leaf"></i>
+      <h3>Starter</h3>
+      <p>Basic features, lightweight performance, great for students.</p>
+      <button onclick="selectPackage('Starter')">Choose Starter</button>
+    </div>
+    <div class="package">
+      <i class="fas fa-rocket"></i>
+      <h3>Pro</h3>
+      <p>Enhanced processing power and expanded storage.</p>
+      <button onclick="selectPackage('Pro')">Choose Pro</button>
+    </div>
+    <div class="package">
+      <i class="fas fa-bolt"></i>
+      <h3>Max</h3>
+      <p>Maximized power and multitasking ability for professionals.</p>
+      <button onclick="selectPackage('Max')">Choose Max</button>
+    </div>
+    <div class="package">
+      <i class="fas fa-crown"></i>
+      <h3>Ultra</h3>
+      <p>All features unlocked. Ultimate speed and design. For elites.</p>
+      <button onclick="selectPackage('Ultra')">Choose Ultra</button>
+    </div>
+  </section>
+  <section class="order-section" id="order" data-animate>
+    <h2>Order Your SmartGadget X1</h2>
+    <form id="orderForm">
+      <div class="input-row">
+        <input type="text" id="name" placeholder="Full Name" required>
+      </div>
+      <div class="input-row">
+        <input type="email" id="email" placeholder="Email Address" required>
+      </div>
+      <select id="selectedPackage" required>
+        <option value="">Choose Your Package</option>
+        <option value="Starter">Starter</option>
+        <option value="Pro">Pro</option>
+        <option value="Max">Max</option>
+        <option value="Ultra">Ultra</option>
+      </select>
+      <button type="submit" class="order-btn">Confirm Order</button>
+      <div class="form-message" id="formMessage"></div>
+    </form>
+  </section>
+  <script>
+    function selectPackage(name) {
+      document.getElementById('selectedPackage').value = name;
+      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('orderForm').onsubmit = function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pkg = document.getElementById('selectedPackage').value;
+      const msgBox = document.getElementById('formMessage');
+
+      if (!name || !email || !pkg) {
+        msgBox.style.color = '#f87171';
+        msgBox.textContent = 'Please fill in all fields and choose a package.';
+        return;
+      }
+
+      const packageMsg = {
+        'Starter': 'a perfect choice to begin your SmartGadget journey! 🌱',
+        'Pro': 'built for everyday multitaskers and creators! 🚀',
+        'Max': 'engineered for serious power users! ⚡',
+        'Ultra': 'the ultimate experience for tech elites. 👑'
+      };
+
+      msgBox.style.color = '#22c55e';
+      msgBox.textContent = `Thanks, ${name}! You've selected the ${pkg} package — ${packageMsg[pkg]}`;
+
+      document.getElementById('orderForm').reset();
+    };
+
+    const animatedEls = document.querySelectorAll('[data-animate]');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active');
+      });
+    }, { threshold: 0.1 });
+
+    animatedEls.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>5 Front-End Skills in 2025 | Mariam Hassan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .uni-bar {
+      background-color: #1e1e1e;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .uni-bar img {
+      height: 44px;
+      margin-right: 14px;
+    }
+
+    .uni-bar .uni-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    main {
+      padding: 60px 8vw;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      color: #9e9e9e;
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+    }
+
+    section {
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      color: #90caf9;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    p, li {
+      color: #dddddd;
+      font-size: 1.05rem;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    img {
+      display: block;
+      max-width: 600px;
+      width: 100%;
+      margin: 30px auto;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.02);
+    }
+
+    footer {
+      border-top: 1px solid #333;
+      padding-top: 30px;
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .read-more {
+      text-decoration: none;
+      color: #90caf9;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    .read-more:hover {
+      color: #ffffff;
+    }
+
+    /* Scroll animation styles */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+      will-change: opacity, transform;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 40px 20px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .uni-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .uni-bar img {
+        margin-bottom: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  
+
+  <main>
+    <div class="fade-in">
+      <h1>5 Front-End Skills Every Developer Needs in 2025</h1>
+      <div class="meta">Published: July 18, 2025 &nbsp; | &nbsp; Author: <b>Mariam Hassan</b></div>
+    </div>
+
+    <section class="fade-in">
+      <h2>Introduction</h2>
+      <p>Front-end development is evolving rapidly. To remain competitive, developers need to focus on both technical skills and user-centric design. Here are the top five skills you should master in 2025.</p>
+    </section>
+
+    <section class="fade-in">
+      <h2>Must-Have Skills</h2>
+      <ul>
+        <li>Modern HTML &amp; CSS (Flexbox, Grid, Responsive Design)</li>
+        <li>JavaScript ES6+ and Frameworks (React, Vue, Angular)</li>
+        <li>Web Performance Optimization</li>
+        <li>Accessibility (a11y) Best Practices</li>
+        <li>Version Control with Git</li>
+      </ul>
+      <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=700&q=80" alt="Coding Desk" class="fade-in">
+    </section>
+
+    <section class="fade-in">
+      <h2>Conclusion</h2>
+      <p>Continuous learning and adaptation are essential for frontend developers. By mastering these skills, you'll ensure your work stands out in a competitive tech market.</p>
+    </section>
+
+    <footer class="fade-in">
+      <a class="read-more" href="#">Read More Articles</a>
+    </footer>
+  </main>
+
+  <script>
+    const faders = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible'); 
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    faders.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

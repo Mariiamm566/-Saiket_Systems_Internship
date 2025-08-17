@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ultimate Quiz App</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --card: #1a1a1d;
+      --accent: #00bcd4;
+      --text: #f1f1f1;
+      --success: #00e676;
+      --fail: #ff1744;
+      --radius: 16px;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .quiz-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 30px;
+      width: 100%;
+      max-width: 540px;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+      animation: fadeIn 1s ease-in-out;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 1.8rem;
+      color: var(--accent);
+    }
+    .question {
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      animation: slideIn 0.6s ease;
+    }
+    .answers label {
+      display: block;
+      background: #2b2b31;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+    .answers label:hover {
+      background: #333;
+      border-color: var(--accent);
+    }
+    input[type="radio"] {
+      margin-right: 12px;
+    }
+    button {
+      width: 100%;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
+    .result {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: bold;
+      animation: fadeIn 1s ease;
+    }
+    .celebration, .failure {
+      font-size: 2rem;
+      margin-top: 20px;
+      text-align: center;
+      animation: bounce 1s infinite;
+    }
+    .celebration { color: var(--success); }
+    .failure { color: var(--fail); }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(40px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes slideIn {
+      from {opacity: 0; transform: translateX(-30px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h1>🔥 Ultimate Quiz Challenge 🔥</h1>
+    <div id="quiz"></div>
+    <button id="next" disabled>Next</button>
+    <div id="result"></div>
+    <audio id="win-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9edb82f49b.mp3" preload="auto"></audio>
+    <audio id="lose-sound" src="https://cdn.pixabay.com/download/audio/2022/03/22/audio_78a14e7f6d.mp3" preload="auto"></audio>
+  </div>
+  <script>
+    const quizData = [
+      {q: "What is the correct syntax for referring to an external script called 'app.js'?", a: ["&lt;script src='app.js'&gt;", "&lt;script href='app.js'&gt;", "&lt;js link='app.js'&gt;", "&lt;script name='app.js'&gt;"], c: 0},
+      {q: "Which of these is a JavaScript framework?", a: ["Laravel", "React", "MySQL", "Bootstrap"], c: 1},
+      {q: "What does HTML stand for?", a: ["Hyper Text Markup Language", "How To Make Lasagna", "Hot Mail", "Home Tool Markup Language"], c: 0},
+      {q: "Which event occurs when the user clicks on an HTML element?", a: ["onclick", "onmouseover", "onchange", "onmouseclick"], c: 0},
+      {q: "Which one is a CSS property for text color?", a: ["color", "font-size", "margin", "background-image"], c: 0},
+      {q: "Which tag is used to define an unordered list in HTML?", a: ["&lt;ul&gt;", "&lt;ol&gt;", "&lt;li&gt;", "&lt;list&gt;"], c: 0},
+      {q: "Which property is used to change the background color in CSS?", a: ["background-color", "bgcolor", "color", "background-image"], c: 0},
+      {q: "What is the default position value of an HTML element?", a: ["static", "relative", "absolute", "fixed"], c: 0},
+      {q: "What does CSS stand for?", a: ["Cascading Style Sheets", "Creative Style Syntax", "Computer Styled Sections", "Colorful Style Sheets"], c: 0},
+      {q: "How do you write a comment in JavaScript?", a: ["// This is a comment", "&lt;!-- This is a comment --&gt;", "# This is a comment", "** This is a comment **"], c: 0}
+    ];
+
+    let index = 0, score = 0;
+    const quizEl = document.getElementById('quiz');
+    const nextBtn = document.getElementById('next');
+    const resultEl = document.getElementById('result');
+    const winSound = document.getElementById('win-sound');
+    const loseSound = document.getElementById('lose-sound');
+
+    function renderQuestion() {
+      const q = quizData[index];
+      let html = `<div class='question'>${q.q}</div><div class='answers'>`;
+      q.a.forEach((opt, i) => {
+        html += `<label><input type='radio' name='answer' value='${i}'> ${opt}</label>`;
+      });
+      html += `</div>`;
+      quizEl.innerHTML = html;
+      nextBtn.disabled = true;
+
+      document.querySelectorAll('input[name="answer"]').forEach(r => {
+        r.addEventListener('change', () => {
+          nextBtn.disabled = false;
+        });
+      });
+    }
+
+    nextBtn.addEventListener('click', () => {
+      const selected = document.querySelector('input[name="answer"]:checked');
+      if (+selected.value === quizData[index].c) score++;
+      index++;
+      if (index < quizData.length) {
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      quizEl.innerHTML = '';
+      nextBtn.style.display = 'none';
+      if (score === 10) {
+        resultEl.innerHTML = `<div class='result'>Perfect Score: ${score}/10</div><div class='celebration'>🎆 YOU WIN 🎆</div>`;
+        winSound.play();
+      } else if (score < 5) {
+        resultEl.innerHTML = `<div class='result'>Score: ${score}/10</div><div class='failure'>💀 YOU LOSE 💀</div>`;
+        loseSound.play();
+      } else {
+        resultEl.innerHTML = `<div class='result'>Your Score: ${score}/10</div>`;
+      }
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>

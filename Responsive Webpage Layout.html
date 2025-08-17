@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zewail City | Elite Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --blue: #3b82f6;
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --card: #111827;
+      --surface: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #2563eb;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      grid-template-rows: 70px 1fr 60px;
+      grid-template-areas:
+        "site-header site-header"
+        "site-sidebar site-main"
+        "site-footer site-footer";
+      gap: 20px;
+      max-width: 1440px;
+      margin: auto;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    header {
+      grid-area: site-header;
+      background: linear-gradient(90deg, #1f2937, #0f172a);
+      color: var(--blue);
+      padding: 0 28px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    aside {
+      grid-area: site-sidebar;
+      background: var(--panel);
+      border-radius: var(--radius);
+      padding: 30px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    nav ul { list-style: none; }
+    nav li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--muted);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    nav li.active, nav li:hover {
+      background: var(--accent);
+      color: white;
+      transform: scale(1.05);
+    }
+    nav li i { font-size: 1.2rem; }
+    main {
+      grid-area: site-main;
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+    section { display: none; }
+    section.active { display: block; }
+    section h1 {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      color: var(--blue);
+    }
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card h2 { font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--accent); }
+    .card p, .card ul, .card label { color: var(--muted); line-height: 1.6; }
+
+    button {
+      background: linear-gradient(to right, #2563eb, #1d4ed8);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover {
+      background: linear-gradient(to right, #1e40af, #1d4ed8);
+      transform: scale(1.05);
+    }
+    input[type="password"], select {
+      width: 100%;
+      padding: 10px;
+      background: #1e293b;
+      color: #f3f4f6;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      margin-top: 6px;
+      font-size: 1rem;
+      transition: border 0.3s;
+    }
+    input[type="password"]:focus, select:focus {
+      border-color: #3b82f6;
+      outline: none;
+    }
+
+    footer {
+      grid-area: site-footer;
+      background: var(--surface);
+      text-align: center;
+      padding: 18px;
+      font-size: 1rem;
+      color: var(--muted);
+      border-radius: var(--radius);
+    }
+    @media (max-width: 960px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: 70px auto auto 60px;
+        grid-template-areas:
+          "site-header"
+          "site-main"
+          "site-sidebar"
+          "site-footer";
+      }
+      aside {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-grid">
+    <header>Zewail City Portal</header>
+
+    <aside>
+      <nav>
+        <ul>
+          <li class="active" onclick="showSection('home', event)"><i class="fas fa-home"></i>Home</li>
+          <li onclick="showSection('profile', event)"><i class="fas fa-user"></i>Profile</li>
+          <li onclick="showSection('tasks', event)"><i class="fas fa-tasks"></i>Tasks</li>
+          <li onclick="showSection('settings', event)"><i class="fas fa-cog"></i>Settings</li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="home" class="active">
+        <h1>About Zewail City of Science and Technology</h1>
+        <div class="card"><h2>Overview</h2>
+          <p>Zewail City is a nonprofit, world-class institution for education, research, and innovation founded by Nobel Laureate Ahmed Zewail. Its mission is to drive Egypt’s scientific and technological development through excellence.</p></div>
+        <div class="card"><h2>Academics</h2>
+          <p>Programs include nanotechnology, biomedical engineering, renewable energy, and more—combining global expertise with local innovation.</p></div>
+        <div class="card"><h2>Research</h2>
+          <p>Students collaborate with scientists on real-world projects, from AI healthcare to clean energy materials.</p></div>
+        <div class="card"><h2>Impact</h2>
+          <p>Graduates of Zewail City are leading startups, joining top research labs, and inspiring global progress.</p></div>
+      </section>
+
+      <section id="profile">
+        <h1>Student Profile</h1>
+        <div class="card"><h2>Overview</h2>
+          <p><strong>Name:</strong> Mariam Hassan<br><strong>ID:</strong> ZCST2025-12345<br><strong>Major:</strong> Nanotechnology Engineering<br><strong>Email:</strong> mariam.h@zewail.edu.eg</p></div>
+        <div class="card"><h2>Biography</h2>
+          <p>Focused on nanomedicine and smart materials, Mariam is a TEDx speaker and award-winning innovator in applied science.</p></div>
+        <div class="card"><h2>Achievements</h2>
+          <ul><li>Dean’s List 2023</li><li>Winner, Zewail Innovation Expo</li><li>IEEE Vice Chair</li><li>STEM Outreach Leader</li></ul></div>
+      </section>
+
+      <section id="tasks">
+        <h1>Task Manager</h1>
+        <div class="card"><h2>📌 Final Year Proposal</h2>
+          <p><strong>Status:</strong> In Progress<br><strong>Due:</strong> Oct 15<br><strong>Task:</strong> Submit nanomedicine capstone plan.</p>
+          <button>Mark as Done</button>
+        </div>
+        <div class="card"><h2>📚 AI Research Summary</h2>
+          <p><strong>Status:</strong> Completed<br><strong>Due:</strong> Sep 28<br><strong>Task:</strong> Literature summary on generative AI.</p>
+          <button disabled>Completed</button>
+        </div>
+        <div class="card"><h2>🔬 Weekly Lab Prep</h2>
+          <p><strong>Status:</strong> Pending<br><strong>Due:</strong> Every Thursday<br><strong>Task:</strong> Prepare reagents and notes.</p>
+          <button>Start Task</button>
+        </div>
+      </section>
+
+      <section id="settings">
+        <h1>Account Settings</h1>
+        <div class="card"><h2>🛡️ Security</h2>
+          <label>Password: <input type="password" value="********"></label><br><br>
+          <label>2FA Enabled: <input type="checkbox" checked></label><br><br>
+          <button>Update Security</button>
+        </div>
+        <div class="card"><h2>🎨 Preferences</h2>
+          <label>Theme:
+            <select><option selected>Dark</option><option>Light</option></select>
+          </label><br><br>
+          <label>Language:
+            <select><option selected>English</option><option>Arabic</option></select>
+          </label><br><br>
+          <button>Save Preferences</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2025 Zewail City — Crafted by Mariam Hassan ✨
+    </footer>
+  </div>
+
+  <script>
+    function showSection(id, event) {
+      document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav li').forEach(li => li.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          alert('🔔 Action triggered: ' + btn.textContent.trim());
+        });
+      });
+    });
+  </script>
+</body>
+</html>
